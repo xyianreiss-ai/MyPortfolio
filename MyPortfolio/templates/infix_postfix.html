@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Infix and Postfix Converter</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="converter-page">
+
+    <div class="converter-container">
+
+        <a href="{{ url_for('main.home') }}#projects"
+           class="converter-back">
+            ← Back to Projects
+        </a>
+
+        <header class="converter-header">
+            <p class="project-number">PROJECT 06</p>
+
+            <h1>Infix and Postfix Converter</h1>
+
+            <p>
+                Convert mathematical expressions between
+                Infix and Postfix notation and understand
+                how the stack works during conversion.
+            </p>
+        </header>
+
+        <section class="converter-panel">
+
+            <h2>Expression Converter</h2>
+
+            <label for="conversionType">
+                Conversion Type
+            </label>
+
+            <select id="conversionType">
+                <option value="infix_to_postfix">
+                    Infix to Postfix
+                </option>
+
+                <option value="postfix_to_infix">
+                    Postfix to Infix
+                </option>
+            </select>
+
+            <label for="expressionInput">
+                Enter Expression
+            </label>
+
+            <input
+                type="text"
+                id="expressionInput"
+                placeholder="Example: A + B * C"
+                autocomplete="off"
+            >
+
+            <p class="converter-hint" id="inputHint">
+                Example: A + B * C
+            </p>
+
+            <div class="converter-buttons">
+
+                <button onclick="convertExpression()">
+                    Convert Expression
+                </button>
+
+                <button
+                    class="converter-reset"
+                    onclick="resetConverter()">
+                    Reset
+                </button>
+
+            </div>
+
+            <div class="converter-result">
+
+                <h3>Conversion Result</h3>
+
+                <div id="resultOutput">
+                    Your converted expression will appear here.
+                </div>
+
+            </div>
+
+            <p id="statusMessage"></p>
+
+        </section>
+
+        <section class="converter-panel steps-panel">
+
+            <h2>Step-by-Step Conversion</h2>
+
+            <p>
+                Follow the operations performed by the
+                algorithm during the conversion.
+            </p>
+
+            <div class="steps-table-wrapper">
+
+                <table class="steps-table">
+
+                    <thead id="stepsHead">
+                        <tr>
+                            <th>Token</th>
+                            <th>Action</th>
+                            <th>Stack</th>
+                            <th>Output</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="stepsBody">
+                        <tr>
+                            <td colspan="4">
+                                No conversion steps yet.
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <section class="converter-panel">
+
+            <h2>Understanding the Notations</h2>
+
+            <div class="notation-examples">
+
+                <div>
+                    <h3>Infix</h3>
+                    <p>A + B</p>
+                    <small>
+                        The operator is between the operands.
+                    </small>
+                </div>
+
+                <div>
+                    <h3>Postfix</h3>
+                    <p>A B +</p>
+                    <small>
+                        The operator comes after the operands.
+                    </small>
+                </div>
+
+            </div>
+
+            <h3>Supported Operators</h3>
+
+            <div class="operator-list">
+                <span>+ Addition</span>
+                <span>- Subtraction</span>
+                <span>* Multiplication</span>
+                <span>/ Division</span>
+                <span>^ Exponentiation</span>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        const conversionType =
+            document.getElementById("conversionType");
+
+        const expressionInput =
+            document.getElementById("expressionInput");
+
+        const inputHint =
+            document.getElementById("inputHint");
+
+        conversionType.addEventListener("change", function () {
+
+            if (this.value === "infix_to_postfix") {
+
+                inputHint.textContent =
+                    "Example: A + B * C";
+
+                expressionInput.placeholder =
+                    "Example: A + B * C";
+
+            } else {
+
+                inputHint.textContent =
+                    "Example: A B C * + (separate tokens with spaces)";
+
+                expressionInput.placeholder =
+                    "Example: A B C * +";
+            }
+
+        });
+
+
+        async function convertExpression() {
+
+            const expression = expressionInput.value.trim();
+
+            const type = conversionType.value;
+
+            const statusMessage =
+                document.getElementById("statusMessage");
+
+            const resultOutput =
+                document.getElementById("resultOutput");
+
+            const stepsBody =
+                document.getElementById("stepsBody");
+
+            if (!expression) {
+
+                statusMessage.textContent =
+                    "Please enter an expression.";
+
+                statusMessage.className = "error-message";
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    "/infix-postfix/convert",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            expression: expression,
+                            type: type
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message);
+                }
+
+                resultOutput.textContent = data.result;
+
+                statusMessage.textContent =
+                    "Conversion completed successfully!";
+
+                statusMessage.className = "success-message";
+
+                displaySteps(data.steps, type);
+
+            } catch (error) {
+
+                resultOutput.textContent =
+                    "Conversion failed.";
+
+                stepsBody.innerHTML = `
+                    <tr>
+                        <td colspan="4">No steps available.</td>
+                    </tr>
+                `;
+
+                statusMessage.textContent = error.message;
+
+                statusMessage.className = "error-message";
+            }
+        }
+
+
+        function displaySteps(steps, type) {
+
+            const stepsBody =
+                document.getElementById("stepsBody");
+
+            const stepsHead =
+                document.getElementById("stepsHead");
+
+            if (type === "infix_to_postfix") {
+
+                stepsHead.innerHTML = `
+                    <tr>
+                        <th>Token</th>
+                        <th>Action</th>
+                        <th>Stack</th>
+                        <th>Output</th>
+                    </tr>
+                `;
+
+                stepsBody.innerHTML = "";
+
+                steps.forEach(step => {
+
+                    const row = document.createElement("tr");
+
+                    [
+                        step.token,
+                        step.action,
+                        step.stack,
+                        step.output
+                    ].forEach(value => {
+
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+
+                    });
+
+                    stepsBody.appendChild(row);
+
+                });
+
+            } else {
+
+                stepsHead.innerHTML = `
+                    <tr>
+                        <th>Token</th>
+                        <th>Action</th>
+                        <th>Stack</th>
+                    </tr>
+                `;
+
+                stepsBody.innerHTML = "";
+
+                steps.forEach(step => {
+
+                    const row = document.createElement("tr");
+
+                    [
+                        step.token,
+                        step.action,
+                        step.stack
+                    ].forEach(value => {
+
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+
+                    });
+
+                    stepsBody.appendChild(row);
+
+                });
+
+            }
+        }
+
+
+        function resetConverter() {
+
+            expressionInput.value = "";
+
+            document.getElementById("resultOutput")
+                .textContent =
+                "Your converted expression will appear here.";
+
+            document.getElementById("statusMessage")
+                .textContent = "";
+
+            document.getElementById("stepsBody").innerHTML = `
+                <tr>
+                    <td colspan="4">
+                        No conversion steps yet.
+                    </td>
+                </tr>
+            `;
+        }
+
+    </script>
+
+</body>
+</html>

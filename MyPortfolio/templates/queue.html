@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Queue Visualization</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="queue-page">
+
+    <div class="queue-container">
+
+        <a href="{{ url_for('main.home') }}#projects"
+           class="queue-back">
+            ← Back to Projects
+        </a>
+
+        <header class="queue-header">
+
+            <p class="project-number">PROJECT 07</p>
+
+            <h1>Queue Visualization</h1>
+
+            <p>
+                An interactive data structure application that
+                demonstrates the First In, First Out (FIFO)
+                principle through enqueue, dequeue, peek,
+                and display operations.
+            </p>
+
+        </header>
+
+        <section class="queue-panel">
+
+            <h2>Queue Operations</h2>
+
+            <label for="queueValue">Enter a Value</label>
+
+            <input
+                type="text"
+                id="queueValue"
+                placeholder="Enter a number or text"
+                autocomplete="off"
+            >
+
+            <div class="queue-buttons">
+
+                <button onclick="performQueueOperation('enqueue')">
+                    Enqueue
+                </button>
+
+                <button onclick="performQueueOperation('dequeue')">
+                    Dequeue
+                </button>
+
+                <button onclick="performQueueOperation('peek')">
+                    Peek
+                </button>
+
+                <button onclick="performQueueOperation('display')">
+                    Display
+                </button>
+
+                <button class="queue-reset"
+                        onclick="performQueueOperation('reset')">
+                    Reset
+                </button>
+
+            </div>
+
+            <div class="queue-stats">
+
+                <div class="queue-stat">
+                    <span>Queue Size</span>
+                    <strong id="queueCount">0</strong>
+                </div>
+
+                <div class="queue-stat">
+                    <span>Front Element</span>
+                    <strong id="frontValue">None</strong>
+                </div>
+
+                <div class="queue-stat">
+                    <span>Rear Element</span>
+                    <strong id="rearValue">None</strong>
+                </div>
+
+            </div>
+
+            <p id="queueStatus" class="queue-status"></p>
+
+        </section>
+
+        <section class="queue-panel">
+
+            <h2>Queue Visualization</h2>
+
+            <p class="queue-description">
+                Elements enter from the rear and leave from the front.
+            </p>
+
+            <div class="queue-visualization-wrapper">
+
+                <div class="queue-visualization"
+                     id="queueVisualization">
+
+                    <p class="queue-empty">
+                        Queue is empty. Enqueue an element to begin.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="queue-direction">
+
+                <span>← Dequeue (Front)</span>
+
+                <span>Enqueue (Rear) →</span>
+
+            </div>
+
+        </section>
+
+        <section class="queue-panel">
+
+            <h2>Understanding Queue</h2>
+
+            <div class="queue-explanation">
+
+                <div>
+                    <h3>FIFO Principle</h3>
+                    <p>
+                        First In, First Out means the first
+                        element added to the queue is the
+                        first element removed.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Enqueue</h3>
+                    <p>
+                        Adds a new element at the rear
+                        of the queue.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Dequeue</h3>
+                    <p>
+                        Removes the element located
+                        at the front of the queue.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Peek</h3>
+                    <p>
+                        Shows the front element without
+                        removing it from the queue.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+
+        const queueInput =
+            document.getElementById("queueValue");
+
+        async function performQueueOperation(action) {
+
+            const value = queueInput.value.trim();
+
+            const status = document.getElementById("queueStatus");
+
+            if (action === "enqueue" && !value) {
+
+                status.textContent = "Please enter a value.";
+                status.className = "queue-status error";
+
+                return;
+            }
+
+            try {
+
+                const response = await fetch(
+                    "/queue/operation",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            action: action,
+                            value: value
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message);
+                }
+
+                updateQueue(data);
+
+                status.textContent = data.message;
+                status.className = "queue-status success";
+
+                if (action === "enqueue") {
+                    queueInput.value = "";
+                    queueInput.focus();
+                }
+
+            } catch (error) {
+
+                status.textContent = error.message;
+                status.className = "queue-status error";
+
+            }
+        }
+
+
+        function updateQueue(data) {
+
+            document.getElementById("queueCount")
+                .textContent = data.count;
+
+            document.getElementById("frontValue")
+                .textContent = data.front ?? "None";
+
+            document.getElementById("rearValue")
+                .textContent = data.rear ?? "None";
+
+            const visualization =
+                document.getElementById("queueVisualization");
+
+            visualization.innerHTML = "";
+
+            if (data.values.length === 0) {
+
+                const empty = document.createElement("p");
+
+                empty.className = "queue-empty";
+                empty.textContent =
+                    "Queue is empty. Enqueue an element to begin.";
+
+                visualization.appendChild(empty);
+
+                return;
+            }
+
+            data.values.forEach((value, index) => {
+
+                const item = document.createElement("div");
+
+                item.className = "queue-item";
+
+                const number = document.createElement("span");
+                number.className = "queue-item-number";
+                number.textContent = index + 1;
+
+                const content = document.createElement("strong");
+                content.className = "queue-item-value";
+                content.textContent = value;
+
+                item.appendChild(number);
+                item.appendChild(content);
+
+                if (index === 0) {
+                    item.classList.add("queue-front-item");
+                }
+
+                if (index === data.values.length - 1) {
+                    item.classList.add("queue-rear-item");
+                }
+
+                visualization.appendChild(item);
+
+            });
+
+        }
+
+
+        async function loadQueue() {
+
+            try {
+
+                const response = await fetch(
+                    "/queue/operation",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            action: "display"
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    updateQueue(data);
+                }
+
+            } catch (error) {
+
+                console.error("Unable to load queue:", error);
+
+            }
+        }
+
+
+        queueInput.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                performQueueOperation("enqueue");
+            }
+
+        });
+
+
+        loadQueue();
+
+    </script>
+
+</body>
+</html>

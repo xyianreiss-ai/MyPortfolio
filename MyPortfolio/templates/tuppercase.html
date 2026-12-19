@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Uppercase Converter | Python Project 01</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="tool-page">
+
+    <main class="tool-card">
+
+        <a href="{{ url_for('main.home') }}#projects"
+           class="tool-back">
+            ← Back to Portfolio
+        </a>
+
+        <span class="tool-label">
+            PYTHON PROJECT 01
+        </span>
+
+        <h1>Uppercase Converter</h1>
+
+        <p class="tool-description">
+            Convert any word or sentence into uppercase letters.
+        </p>
+
+        <form method="POST" class="tool-form">
+
+            <div>
+                <label for="inputString">Enter your text</label>
+
+                <textarea
+                    name="inputString"
+                    id="inputString"
+                    rows="4"
+                    placeholder="Type something here..."
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit">
+                Convert to Uppercase
+            </button>
+
+        </form>
+
+        {% if result is not none %}
+        <div class="tool-result">
+
+            <span>CONVERTED TEXT</span>
+
+            <h2>{{ result }}</h2>
+
+        </div>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

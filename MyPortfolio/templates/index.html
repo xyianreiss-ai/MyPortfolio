@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Xyian Reiss Thurdi S. Ogalesco | Portfolio</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#home" class="logo">XO<span>.</span></a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About Me</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- HOME SECTION -->
+        <section id="home" class="home-section">
+
+            <div class="home-content">
+
+                <p class="welcome-text">
+                    WELCOME TO MY PORTFOLIO
+                </p>
+
+                <h1>
+                    Hello, I'm
+                    <span>Xyian Reiss Thurdi S. Ogalesco</span>
+                </h1>
+
+                <h2>Student | Python Programmer</h2>
+
+                <p class="home-description">
+                    Creating, learning, and building through code.
+                </p>
+
+                <div class="home-buttons">
+
+                    <a href="#projects" class="primary-button">
+                        View My Projects
+                    </a>
+
+                    <a href="#contact" class="secondary-button">
+                        Contact Me
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE PICTURE -->
+            <div class="home-image">
+
+                <img
+                    src="{{ url_for('static', filename='profile.jfif') }}"
+                    alt="Portrait of Xyian Reiss Thurdi S. Ogalesco"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT ME SECTION -->
+        <section id="about" class="about-section">
+
+            <div class="section-heading">
+
+                <p class="section-label">GET TO KNOW ME</p>
+
+                <h2>About Me</h2>
+
+            </div>
+
+
+            <div class="about-container">
+
+                <!-- PERSONAL DESCRIPTION -->
+                <div class="about-description">
+
+                    <h3>Who Am I?</h3>
+
+                    <p>
+                        I am a student at the Polytechnic University of
+                        the Philippines, currently pursuing a Bachelor
+                        of Science in Computer Engineering.
+                    </p>
+
+                    <p>
+                        I am passionate about programming, software
+                        development, and exploring how technology can
+                        solve real-world problems.
+                    </p>
+
+                    <p>
+                        I enjoy learning new programming languages,
+                        discovering emerging technologies, and
+                        developing projects using Python.
+                    </p>
+
+                    <p>
+                        My goal is to become a skilled software engineer
+                        who can develop innovative solutions and create
+                        meaningful technology that makes a positive
+                        impact on people's lives.
+                    </p>
+
+                </div>
+
+
+                <!-- PERSONAL DETAILS -->
+                <div class="about-details">
+
+                    <div class="detail-item">
+
+                        <span>Name</span>
+
+                        <h3>
+                            Xyian Reiss Thurdi S. Ogalesco
+                        </h3>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>Role</span>
+
+                        <h3>
+                            Student | Software Developer
+                        </h3>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>Location</span>
+
+                        <h3>
+                            Pasig City, Philippines
+                        </h3>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>Hobbies</span>
+
+                        <h3>
+                            Programming, learning new technologies,
+                            exploring software development, and
+                            solving problems.
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="projects-section">
+
+            <div class="section-heading">
+
+                <p class="section-label">MY WORK</p>
+
+                <h2>My Projects</h2>
+
+                <p>
+                    Here are some of the Python projects I have developed
+                    while learning programming.
+                </p>
+
+            </div>
+
+
+            <div class="projects-container">
+
+                <!-- PROJECT 1 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 01</p>
+
+                    <h3>Uppercase Converter</h3>
+
+                    <p>
+                        A simple Python application that converts
+                        lowercase letters and sentences into uppercase
+                        text.
+                    </p>
+
+                    <a href="/works" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+
+                <!-- PROJECT 2 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 02</p>
+
+                    <h3>Area of a Circle</h3>
+
+                    <p>
+                        A Python calculator that calculates the area
+                        of a circle using its radius and the formula
+                        πr².
+                    </p>
+
+                    <a href="/works/area/circle" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+
+                <!-- PROJECT 3 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 03</p>
+
+                    <h3>Area of a Triangle</h3>
+
+                    <p>
+                        A Python calculator that determines the area
+                        of a triangle using its base and height.
+                    </p>
+
+                    <a href="/works/area/triangle" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+                <!-- PROJECT 4 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 04</p>
+
+                    <h3>Linked List Visualization</h3>
+
+                    <p>
+                        An interactive Python application that demonstrates
+                        linked list operations such as insertion, deletion,
+                        searching, and traversal.
+                    </p>
+
+                    <a href="/linked-list" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+                <!-- PROJECT 05 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 05</p>
+
+                    <h3>Stack Visualization</h3>
+
+                    <p>
+                        An interactive Python application that demonstrates
+                        the Last In, First Out (LIFO) principle through
+                        push, pop, peek, and display operations.
+                    </p>
+
+                    <a href="/stack" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+                <!-- PROJECT 06 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 06</p>
+
+                    <h3>Infix and Postfix Converter</h3>
+
+                    <p>
+                        An interactive application that converts
+                        mathematical expressions between Infix and
+                        Postfix notation using stack operations.
+                    </p>
+
+                    <a href="/infix-postfix" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+                <!-- PROJECT 07 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 07</p>
+
+                    <h3>Queue Visualization</h3>
+
+                    <p>
+                        An interactive Python application that demonstrates
+                        the First In, First Out (FIFO) principle through
+                        enqueue, dequeue, peek, and display operations.
+                    </p>
+
+                    <a href="/queue" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+                <!-- PROJECT 08 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 08</p>
+
+                    <h3>Deque Visualization</h3>
+
+                    <p>
+                        An interactive Python application that demonstrates
+                        the Double-Ended Queue (Deque) through insertion
+                        and deletion operations at both the front and rear.
+                    </p>
+
+                    <a href="/deque" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+                <!-- PROJECT 09 -->
+                <div class="project-card">
+
+                    <p class="project-number">PROJECT 09</p>
+
+                    <h3>Sorting Algorithm Visualization</h3>
+
+                    <p>
+                        An interactive Python application that demonstrates
+                        Bubble, Insertion, Selection, Merge, and Quick Sort,
+                        plus Linear and Binary Search, through step-by-step
+                        visualizations.
+                    </p>
+
+                    <a href="/sorting" class="project-link">
+                        Open Project →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="contact-section">
+
+    <div class="contact-container">
+
+        <!-- LEFT SIDE: SOCIAL LINKS -->
+        <div class="social-container">
+
+            <h2>Find Me Here</h2>
+
+            <p>
+                You can find and connect with me through the following platforms.
+            </p>
+
+            <div class="social-links">
+
+                <a href="https://www.facebook.com/share/1FMikWrJKx/" target="_blank">
+                    Facebook <span>↗</span>
+                </a>
+
+                <a href="https://www.instagram.com/rt.xyn?knvt=MXdkY2Y1MHRvcDB4bw==" target="_blank">
+                    Instagram <span>↗</span>
+                </a>
+
+                <a href="https://github.com/xyianreiss-ai" target="_blank">
+                    GitHub <span>↗</span>
+                </a>
+
+                <a href="https://www.tiktok.com/@xyianreissthurdio?_r=1&_t=ZS-9BivJC1f8Mu" target="_blank">
+                    TikTok <span>↗</span>
+                </a>
+
+                <a href="mailto:xyianogalesco@gmail.com">
+                    Email: xyianogalesco@gmail.com <span>↗</span>
+                </a>
+
+                <!-- PHONE NUMBER: NOT A LINK -->
+                <div class="phone-number">
+                    Phone: +63 969 063 2804
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- RIGHT SIDE: CONTACT FORM -->
+        <div class="contact-form-container">
+
+            <h2>Send Me a Message</h2>
+
+            <p>
+                Have a question or want to work together?
+                Feel free to send me a message.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="form-status {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/contact" method="POST">
+
+                <div class="form-group">
+                    <label for="name">Your Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Your Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input
+                        type="text"
+                        id="subject"
+                        name="subject"
+                        placeholder="Enter the subject"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Your Message</label>
+                    <textarea
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="send-message-btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+                
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="#home" class="footer-logo">XO<span>.</span></a>
+
+        <p>
+            © 2026 Xyian Reiss Thurdi S. Ogalesco.
+            All rights reserved.
+        </p>
+
+        <a href="#home" class="back-to-top">
+            Back to top ↑
+        </a>
+
+    </footer>
+
+
+</body>
+</html>

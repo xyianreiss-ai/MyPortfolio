@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Stack Visualization | XO.</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="linked-page">
+
+    <main class="linked-container">
+
+        <!-- BACK TO PROJECTS -->
+        <a href="{{ url_for('main.home') }}#projects"
+           class="linked-back">
+            ← Back to Projects
+        </a>
+
+        <!-- HEADER -->
+        <header class="linked-header">
+            <p class="eyebrow">PROJECT 05</p>
+
+            <h1>Stack Visualization</h1>
+
+            <p>
+                An interactive Python application that demonstrates
+                how a Stack works using the Last In, First Out (LIFO)
+                principle.
+            </p>
+        </header>
+
+        <!-- INPUT PANEL -->
+        <section class="linked-panel">
+
+            <h2>Stack Operations</h2>
+
+            <div class="input-group">
+                <label for="stackValue">Enter a Value</label>
+
+                <input
+                    type="text"
+                    id="stackValue"
+                    placeholder="Enter a value..."
+                >
+            </div>
+
+            <div class="operation-buttons">
+
+                <button type="button"
+                        onclick="performOperation('push')">
+                    Push
+                </button>
+
+                <button type="button"
+                        onclick="performOperation('pop')">
+                    Pop
+                </button>
+
+                <button type="button"
+                        onclick="performOperation('peek')">
+                    Peek
+                </button>
+
+                <button type="button"
+                        onclick="performOperation('display')">
+                    Display
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats">
+
+            <div class="stat-card">
+                <span>Number of Elements</span>
+                <strong id="stackCount">0</strong>
+            </div>
+
+            <div class="stat-card">
+                <span>Top Element</span>
+                <strong id="topValue">None</strong>
+            </div>
+
+        </section>
+
+        <!-- VISUALIZATION -->
+        <section class="linked-panel">
+
+            <h2>Stack Visualization</h2>
+
+            <p class="stack-description">
+                Elements are added and removed from the top of the stack.
+            </p>
+
+            <div class="stack-visualization-wrapper">
+
+                <div class="stack-top-label">
+                    TOP
+                    <span>↓</span>
+                </div>
+
+                <div id="stackVisualization"
+                     class="stack-visualization">
+
+                    <p class="empty-message">
+                        Stack is empty. Push an element to begin.
+                    </p>
+
+                </div>
+
+                <div class="stack-base"></div>
+
+                <p class="stack-bottom-label">BOTTOM</p>
+
+            </div>
+
+            <div class="status-message"
+                 id="statusMessage"
+                 role="status"
+                 aria-live="polite">
+                Ready for stack operations.
+            </div>
+
+            <button type="button"
+                    class="reset-button"
+                    onclick="performOperation('reset')">
+                Reset Stack
+            </button>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // Perform stack operations
+        async function performOperation(action) {
+
+            const valueInput = document.getElementById("stackValue");
+            const value = valueInput.value.trim();
+
+            try {
+
+                const response = await fetch("/stack/operation", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: action,
+                        value: value
+                    })
+                });
+
+                const data = await response.json();
+
+                showMessage(data.message);
+
+                if (!response.ok) {
+                    return;
+                }
+
+                renderStack(data.values);
+
+                document.getElementById("stackCount").textContent =
+                    data.count;
+
+                document.getElementById("topValue").textContent =
+                    data.top !== null ? data.top : "None";
+
+                // Clear input after successful push
+                if (action === "push") {
+                    valueInput.value = "";
+                }
+
+            } catch (error) {
+
+                showMessage("Something went wrong. Please try again.");
+
+                console.error(error);
+            }
+        }
+
+
+        // Render stack visualization
+        function renderStack(values) {
+
+            const visualization =
+                document.getElementById("stackVisualization");
+
+            visualization.innerHTML = "";
+
+            if (values.length === 0) {
+
+                visualization.innerHTML = `
+                    <p class="empty-message">
+                        Stack is empty. Push an element to begin.
+                    </p>
+                `;
+
+                return;
+            }
+
+            // Display from top to bottom
+            [...values].reverse().forEach((value, index) => {
+
+                const node = document.createElement("div");
+                node.className = "stack-item";
+
+                if (index === 0) {
+                    node.classList.add("stack-top-item");
+                }
+
+                node.textContent = value;
+
+                if (index === 0) {
+                    node.setAttribute("data-label", "TOP");
+                }
+
+                visualization.appendChild(node);
+
+            });
+        }
+
+
+        // Display status message
+        function showMessage(message) {
+
+            document.getElementById("statusMessage").textContent =
+                message;
+        }
+
+
+        // Load existing stack when page opens
+        async function loadStack() {
+
+            try {
+
+                const response = await fetch("/stack/operation", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: "display"
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+
+                    renderStack(data.values);
+
+                    document.getElementById("stackCount").textContent =
+                        data.count;
+
+                    document.getElementById("topValue").textContent =
+                        data.top !== null ? data.top : "None";
+                }
+
+            } catch (error) {
+
+                showMessage("Unable to load the stack.");
+
+                console.error(error);
+            }
+        }
+
+        loadStack();
+
+    </script>
+
+</body>
+</html>

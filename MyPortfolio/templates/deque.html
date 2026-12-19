@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deque Visualization</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="deque-page">
+
+    <div class="deque-container">
+
+        <a href="{{ url_for('main.home') }}#projects"
+           class="deque-back">
+            ← Back to Projects
+        </a>
+
+        <header class="deque-header">
+
+            <p class="project-number">PROJECT 08</p>
+
+            <h1>Deque Visualization</h1>
+
+            <p>
+                An interactive data structure application that
+                demonstrates the Double-Ended Queue (Deque)
+                through insertion and deletion operations
+                at both ends.
+            </p>
+
+        </header>
+
+
+        <!-- DEQUE OPERATIONS -->
+
+        <section class="deque-panel">
+
+            <h2>Deque Operations</h2>
+
+            <label for="dequeValue">Enter a Value</label>
+
+            <input
+                type="text"
+                id="dequeValue"
+                placeholder="Enter a number or text"
+                autocomplete="off"
+            >
+
+            <div class="deque-button-group">
+
+                <button onclick="performOperation('insert_front')">
+                    Insert Front
+                </button>
+
+                <button onclick="performOperation('insert_rear')">
+                    Insert Rear
+                </button>
+
+                <button onclick="performOperation('delete_front')">
+                    Delete Front
+                </button>
+
+                <button onclick="performOperation('delete_rear')">
+                    Delete Rear
+                </button>
+
+                <button onclick="performOperation('peek_front')">
+                    Peek Front
+                </button>
+
+                <button onclick="performOperation('peek_rear')">
+                    Peek Rear
+                </button>
+
+                <button onclick="performOperation('display')">
+                    Display
+                </button>
+
+                <button
+                    class="deque-reset"
+                    onclick="performOperation('reset')">
+                    Reset
+                </button>
+
+            </div>
+
+            <div class="deque-stats">
+
+                <div class="deque-stat">
+                    <span>Deque Size</span>
+                    <strong id="dequeCount">0</strong>
+                </div>
+
+                <div class="deque-stat">
+                    <span>Front Element</span>
+                    <strong id="frontElement">None</strong>
+                </div>
+
+                <div class="deque-stat">
+                    <span>Rear Element</span>
+                    <strong id="rearElement">None</strong>
+                </div>
+
+            </div>
+
+            <p id="dequeStatus" class="deque-status"></p>
+
+        </section>
+
+
+        <!-- DEQUE VISUALIZATION -->
+
+        <section class="deque-panel">
+
+            <h2>Deque Visualization</h2>
+
+            <p class="deque-description">
+                Elements can enter and leave from both ends.
+            </p>
+
+            <div class="deque-directions">
+                <span>← Front</span>
+                <span>Rear →</span>
+            </div>
+
+            <div class="deque-visualization-wrapper">
+
+                <div id="dequeVisualization"
+                     class="deque-visualization">
+
+                    <p class="deque-empty">
+                        Deque is empty. Insert an element to begin.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="deque-end-labels">
+                <span>Front End</span>
+                <span>Rear End</span>
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+
+        <section class="deque-panel">
+
+            <h2>Understanding Deque</h2>
+
+            <div class="deque-information">
+
+                <div>
+                    <h3>Double-Ended Queue</h3>
+                    <p>
+                        A Deque is a linear data structure that
+                        allows insertion and deletion at both
+                        the front and rear ends.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Insert Front</h3>
+                    <p>
+                        Adds a new element at the beginning
+                        of the Deque.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Insert Rear</h3>
+                    <p>
+                        Adds a new element at the end
+                        of the Deque.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Delete Front</h3>
+                    <p>
+                        Removes the element located at
+                        the front of the Deque.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Delete Rear</h3>
+                    <p>
+                        Removes the element located at
+                        the rear of the Deque.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Peek</h3>
+                    <p>
+                        Displays an element at either end
+                        without removing it.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script>
+
+        const dequeValue = document.getElementById("dequeValue");
+
+        async function performOperation(action) {
+
+            const value = dequeValue.value.trim();
+
+            if (
+                (action === "insert_front" ||
+                 action === "insert_rear") &&
+                !value
+            ) {
+                showStatus("Please enter a value first.", false);
+                return;
+            }
+
+            try {
+
+                const response = await fetch("/deque/operation", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        action: action,
+                        value: value
+                    })
+
+                });
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    showStatus(data.message, false);
+                    return;
+                }
+
+                updateVisualization(data);
+
+                showStatus(data.message, true);
+
+                if (
+                    action === "insert_front" ||
+                    action === "insert_rear"
+                ) {
+                    dequeValue.value = "";
+                }
+
+            } catch (error) {
+
+                showStatus(
+                    "Something went wrong. Please try again.",
+                    false
+                );
+
+                console.error(error);
+            }
+        }
+
+
+        function updateVisualization(data) {
+
+            document.getElementById("dequeCount").textContent =
+                data.count;
+
+            document.getElementById("frontElement").textContent =
+                data.front ?? "None";
+
+            document.getElementById("rearElement").textContent =
+                data.rear ?? "None";
+
+            const visualization =
+                document.getElementById("dequeVisualization");
+
+            visualization.innerHTML = "";
+
+            if (data.values.length === 0) {
+
+                const empty = document.createElement("p");
+
+                empty.className = "deque-empty";
+
+                empty.textContent =
+                    "Deque is empty. Insert an element to begin.";
+
+                visualization.appendChild(empty);
+
+                return;
+            }
+
+            data.values.forEach((value, index) => {
+
+                const item = document.createElement("div");
+
+                item.className = "deque-item";
+
+                if (index === 0) {
+                    item.classList.add("deque-front-item");
+                }
+
+                if (index === data.values.length - 1) {
+                    item.classList.add("deque-rear-item");
+                }
+
+                const number = document.createElement("span");
+                number.className = "deque-item-number";
+                number.textContent = index + 1;
+
+                const content = document.createElement("strong");
+                content.textContent = value;
+
+                const label = document.createElement("small");
+
+                if (index === 0 && index === data.values.length - 1) {
+                    label.textContent = "FRONT / REAR";
+                } else if (index === 0) {
+                    label.textContent = "FRONT";
+                } else if (index === data.values.length - 1) {
+                    label.textContent = "REAR";
+                } else {
+                    label.textContent = "ELEMENT";
+                }
+
+                item.appendChild(number);
+                item.appendChild(content);
+                item.appendChild(label);
+
+                visualization.appendChild(item);
+
+            });
+        }
+
+
+        function showStatus(message, success) {
+
+            const status = document.getElementById("dequeStatus");
+
+            status.textContent = message;
+
+            status.className = success
+                ? "deque-status success"
+                : "deque-status error";
+        }
+
+
+        async function loadDeque() {
+            try {
+                const response = await fetch("/deque/operation", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        action: "display"
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    updateVisualization(data);
+                }
+
+            } catch (error) {
+                console.error("Unable to load Deque:", error);
+            }
+        }
+
+
+        dequeValue.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") {
+                performOperation("insert_rear");
+            }
+        });
+
+
+        loadDeque();
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Area of a Triangle | Python Project 03</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="tool-page">
+
+    <main class="tool-card">
+
+        <a href="{{ url_for('main.home') }}#projects"
+           class="tool-back">
+            ← Back to Portfolio
+        </a>
+
+        <span class="tool-label">
+            PYTHON PROJECT 03
+        </span>
+
+        <h1>Area of a Triangle</h1>
+
+        <p class="tool-description">
+            Calculate the area of a triangle using its base and height.
+        </p>
+
+        <div class="tool-formula">
+            Area = (base × height) ÷ 2
+        </div>
+
+        <form method="POST" class="tool-form">
+
+            <div class="triangle-inputs">
+
+                <div>
+                    <label for="base">Enter the base</label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        name="base"
+                        id="base"
+                        placeholder="Enter base"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label for="height">Enter the height</label>
+
+                    <input
+                        type="number"
+                        step="any"
+                        min="0"
+                        name="height"
+                        id="height"
+                        placeholder="Enter height"
+                        required
+                    >
+                </div>
+
+            </div>
+
+            <button type="submit">
+                Calculate Area
+            </button>
+
+        </form>
+
+        {% if result is not none %}
+        <div class="tool-result">
+
+            <span>AREA OF THE TRIANGLE</span>
+
+            <h2>{{ "%.4f"|format(result) }}</h2>
+
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <p class="form-message error">
+            {{ error }}
+        </p>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>
